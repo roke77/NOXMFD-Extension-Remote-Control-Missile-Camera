@@ -275,7 +275,10 @@ function renderTele(tele) {
   rcTeleTgtAngle.textContent = tele.hasTarget ? (tele.tgtAngle || '') : '';
 
   if (tele.hasTti) {
-    rcTeleTti.textContent = 'TTI ' + tele.ttiSec.toFixed(1) + 's';
+    // M:SS, as NOXMFD's own times to impact (its services/tti-format.js, newer than this
+    // extension's NOXMFD floor).
+    const total = Math.round(tele.ttiSec);
+    rcTeleTti.textContent = 'TTI ' + Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
   } else {
     rcTeleTti.textContent = '';
   }

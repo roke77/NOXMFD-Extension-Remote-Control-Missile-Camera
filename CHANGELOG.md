@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Time to impact reads `M:SS` (`TTI 0:12`), like NOXMFD's own pages, instead of seconds with a decimal.
+
 ## [0.1.4] — 2026-09-19
 
 ### Fixed
